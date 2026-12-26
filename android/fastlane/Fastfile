@@ -65,7 +65,7 @@ platform :android do
     android_dir = File.expand_path('..', Dir.pwd)
     aab = File.join(android_dir, "app/build/outputs/bundle/prodRelease/app-prod-release.aab")
 
-    sh(File.expand_path("../../scripts/verify-plus-gate.sh", Dir.pwd), aab, "--gated")
+    sh(File.expand_path("../../scripts/verify-plus-gate.sh", Dir.pwd), aab, "--ungated")
 
     upload_to_play_store(
       track: "alpha",

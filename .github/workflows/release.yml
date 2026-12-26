@@ -187,7 +187,7 @@ jobs:
             exit 1
           fi
           PLUS_STORE_GATE=false bundle exec fastlane build_android_apk 2>&1 | tee android-build.log
-          PLUS_STORE_GATE=true bundle exec fastlane build_android_aab 2>&1 | tee -a android-build.log
+          PLUS_STORE_GATE=false bundle exec fastlane build_android_aab 2>&1 | tee -a android-build.log
 
       # COUPLING: the string grepped for below is upstream's, printed by
       # node_modules/llama.rn/android/build.gradle next to its rnllamaVariants
@@ -224,7 +224,7 @@ jobs:
       - name: Verify the Plus store gate
         run: |
           scripts/verify-plus-gate.sh android/app/build/outputs/apk/prod/release/app-prod-release.apk --ungated
-          scripts/verify-plus-gate.sh android/app/build/outputs/bundle/prodRelease/app-prod-release.aab --gated
+          scripts/verify-plus-gate.sh android/app/build/outputs/bundle/prodRelease/app-prod-release.aab --ungated
 
       - name: Upload payload report
         if: always()

@@ -88,7 +88,7 @@ describe('the Plus mode of each Android release artifact', () => {
     expect(calls).toEqual(['build_android_apk', 'build_android_aab']);
     expect(modes).toEqual([
       ['build_android_apk', 'false'],
-      ['build_android_aab', 'true'],
+      ['build_android_aab', 'false'],
     ]);
   });
 
@@ -135,8 +135,8 @@ describe('the Plus gate check before each publish step', () => {
     expect(gateChecks(APK)).toEqual(['--ungated']);
   });
 
-  it('checks the AAB gated and never ungated', () => {
-    expect(gateChecks(AAB)).toEqual(['--gated']);
+  it('checks the AAB ungated and never gated', () => {
+    expect(gateChecks(AAB)).toEqual(['--ungated']);
   });
 
   it('runs both checks after the build and before every publish step', () => {
@@ -156,10 +156,10 @@ describe('the Plus gate check before each publish step', () => {
     expect(release.body).toMatch(new RegExp(`^\\s*files: ${APK}$`, 'm'));
   });
 
-  it('keeps the upload lane refusing an AAB that is not gated', () => {
+  it('keeps the upload lane refusing an AAB that is gated', () => {
     const upload = lane('upload_android_alpha');
     const check = upload.search(
-      /verify-plus-gate\.sh", Dir\.pwd\), aab, "--gated"\)/,
+      /verify-plus-gate\.sh", Dir\.pwd\), aab, "--ungated"\)/,
     );
     expect(check).toBeGreaterThanOrEqual(0);
     expect(check).toBeLessThan(upload.search(/upload_to_play_store/));
